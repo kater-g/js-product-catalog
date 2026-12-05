@@ -62,6 +62,7 @@ function fillProductDescription(product) {
 
   paragraphs.forEach((text) => {
     const p = document.createElement("p");
+    p.className = "product-card__description-text";
     p.textContent = text;
     container.appendChild(p);
   });
@@ -73,24 +74,6 @@ let currentVariantId;
 /*
  * Формирует HTML одного варианта фасовки.
  */
-function renderVariant(variant, isFirst) {
-  return `
-    <label class="product-card__variant">
-      <input
-        class="product-card__variant-input visually-hidden"
-        type="radio"
-        name="variant"
-        value="${variant.id}"
-        data-variant-input
-        ${isFirst ? "checked" : ""}
-      >
-      <span class="product-card__variant-body">
-        <span class="product-card__variant-weight">${variant.weight}</span>
-      </span>
-    </label>
-  `;
-}
-
 function renderVariants() {
   const container = document.querySelector("[data-variants-container]");
   if (!container || !productData.variants.length) return;
