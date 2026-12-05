@@ -30,68 +30,59 @@
           </svg>
         </button>
         <div class="catalog-filters" id="filters-panel" hidden>
-          <h2 class="catalog-filters__title">Параметры фильтрации</h2>
+          <h2 class="catalog-filters__title">Фильтры</h2>
 
           <form class="catalog-filters__form" data-filters-form>
             <fieldset class="catalog-filters__group">
               <legend class="catalog-filters__legend">Категория</legend>
-              <div class="catalog-filters__chips">
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="category"
-                    value="ulun" checked />
-                  <span class="catalog-filters__chip-body">Улун</span>
+              <div class="catalog-filters__options">
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="ulun" checked />
+                  <span class="catalog-filters__label">Улун</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="category"
-                    value="green-tea" />
-                  <span class="catalog-filters__chip-body">Зелёный чай</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="green-tea" />
+                  <span class="catalog-filters__label">Зелёный чай</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="category"
-                    value="black-tea" />
-                  <span class="catalog-filters__chip-body">Чёрный чай</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="black-tea" />
+                  <span class="catalog-filters__label">Чёрный чай</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="category"
-                    value="white-tea" />
-                  <span class="catalog-filters__chip-body">Белый чай</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="white-tea" />
+                  <span class="catalog-filters__label">Белый чай</span>
                 </label>
               </div>
             </fieldset>
 
             <fieldset class="catalog-filters__group">
               <legend class="catalog-filters__legend">Цена, ₽</legend>
-              <div class="catalog-filters__chips">
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="price"
-                    value="0-500" />
-                  <span class="catalog-filters__chip-body">до 500</span>
+              <div class="catalog-filters__options">
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="price" value="0-500" />
+                  <span class="catalog-filters__label">до 500</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="price"
-                    value="500-1500" />
-                  <span class="catalog-filters__chip-body">500 — 1 500</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="price" value="500-1500" />
+                  <span class="catalog-filters__label">500 — 1 500</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="price"
-                    value="1500-3000" />
-                  <span class="catalog-filters__chip-body">1 500 — 3 000</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="price" value="1500-3000" />
+                  <span class="catalog-filters__label">1 500 — 3 000</span>
                 </label>
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="price"
-                    value="3000+" />
-                  <span class="catalog-filters__chip-body">от 3 000</span>
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="price" value="3000+" />
+                  <span class="catalog-filters__label">от 3 000</span>
                 </label>
               </div>
             </fieldset>
 
             <fieldset class="catalog-filters__group">
               <legend class="catalog-filters__legend">Скидка</legend>
-              <div class="catalog-filters__chips">
-                <label class="catalog-filters__chip">
-                  <input class="catalog-filters__chip-input visually-hidden" type="checkbox" name="discount"
-                    value="on-sale" />
-                  <span class="catalog-filters__chip-body">Только со скидкой</span>
+              <div class="catalog-filters__options">
+                <label class="catalog-filters__option">
+                  <input class="catalog-filters__checkbox" type="checkbox" name="discount" value="on-sale" />
+                  <span class="catalog-filters__label">Только со скидкой</span>
                 </label>
               </div>
             </fieldset>

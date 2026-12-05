@@ -4,7 +4,7 @@ function initFiltersToggle() {
 
   if (!toggleBtn || !filtersPanel) return;
 
-  const mobileQuery = window.matchMedia("(max-width: 576px)");
+  const mobileQuery = window.matchMedia("(max-width: 768px)");
 
   /*
    * Синхронизирует состояние панели с текущей шириной экрана.
