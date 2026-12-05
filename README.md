@@ -2,7 +2,7 @@
 
 Интерактивный каталог товаров с динамической карточкой, корзиной и адаптивной версткой. Проект разработан на чистом HTML, CSS и JavaScript без использования фреймворков.
 
-**Демо:** [https://kater-g.github.io/product-catalog-js/](https://kater-g.github.io/product-catalog-js/)
+**Демо:** [https://kater-g.github.io/js-product-catalog/](https://kater-g.github.io/js-product-catalog/)
 
 ## Ключевые возможности
 
