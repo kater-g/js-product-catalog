@@ -39,7 +39,7 @@ class ProductCard {
 
     this.variantsContainer.innerHTML = this.product.variants
       .map((variant, index) =>
-        renderVariantTemplate(variant, index === 0, radioName),
+        renderVariantTemplate(variant, index === 0, radioName, "catalog-card"),
       )
       .join("");
   }
@@ -75,6 +75,7 @@ class ProductCard {
       this.cartCountValue,
       this.increaseBtn,
       qty,
+      "catalog-card__cart-btn--added",
     );
   }
 
@@ -118,63 +119,64 @@ function renderProductCard(product, globalIndex) {
   const firstVariant = product.variants[0];
   const price = formatPrice(firstVariant.price);
 
-  const loadingStrategy = globalIndex < 4 ? "eager" : "lazy"
+  const loadingStrategy = globalIndex < 4 ? "eager" : "lazy";
 
   return `
-    <li class="cards-catalog__item product-card product-card--compact" data-product-id="${product.id}">
-      <div class="product-card__compact-layout">
-        <a href="pages/product.html?id=${product.id}" class="product-card__compact-link">
+    <li class="catalog-card" data-product-id="${product.id}">
+      <div class="catalog-card__layout">
+        <a href="pages/product.html?id=${product.id}" class="catalog-card__link">
           <img
             src="${product.image}"
             alt="${product.imageAlt}"
-            class="product-card__image product-card__compact-image"
+            class="catalog-card__image"
             loading="${loadingStrategy}"
             decoding="async"
           >
-          <h2 class="product-card__compact-title">${product.title}</h2>
+          <span class="catalog-card__category">${product.category}</span>
+          <h2 class="catalog-card__title">${product.title}</h2>
         </a>
 
-        <fieldset class="product-card__variants">
+        <fieldset class="catalog-card__variants">
           <legend class="visually-hidden">Выберите фасовку</legend>
-          <div class="product-card__variants-list product-card__variants-compact" data-variants-container></div>
+          <div class="catalog-card__variants-list" data-variants-container></div>
         </fieldset>
 
-        <div class="product-card__summary" aria-live="polite">
-          <div class="product-card__summary-row product-card__summary-row--price">
+        <div class="catalog-card__summary" aria-live="polite">
+          <div class="catalog-card__price-row">
             <del
-              class="product-card__summary-old-price"
+              class="catalog-card__summary-old-price"
               data-active-old-price
               hidden
             ></del>
-            <span class="product-card__summary-price" data-active-price>${price}</span>
+            <span class="catalog-card__summary-price" data-active-price>${price}</span>
           </div>
         </div>
 
-        <div class="product-card__cart-zone" data-cart-zone>
+        <div class="catalog-card__cart-zone" data-cart-zone>
           <button
-            class="product-card__cart-btn"
+            class="catalog-card__cart-btn"
             type="button"
             data-cart-btn
             aria-pressed="false"
           >
-            <span class="product-card__cart-btn-text" data-cart-label>В корзину</span>
+            <span class="catalog-card__cart-btn-text" data-cart-label>В корзину</span>
           </button>
           <div
-            class="product-card__count"
+            class="catalog-card__count"
             data-cart-count
             role="group"
             aria-label="Количество товара в корзине"
             hidden
           >
             <button
-              class="product-card__count-btn"
+              class="catalog-card__count-btn"
               data-cart-count-decrease
               type="button"
               aria-label="Уменьшить количество"
             >−</button>
-            <span class="product-card__count-value" data-cart-count-value aria-live="polite">1</span>
+            <span class="catalog-card__count-value" data-cart-count-value aria-live="polite">1</span>
             <button
-              class="product-card__count-btn"
+              class="catalog-card__count-btn"
               data-cart-count-increase
               type="button"
               aria-label="Увеличить количество"

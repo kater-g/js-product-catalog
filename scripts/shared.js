@@ -120,19 +120,24 @@ function applyCartAction(target, variantId) {
  * Формирует HTML одного варианта фасовки.
  * Используется на странице товара и в каталоге.
  */
-function renderVariantTemplate(variant, isFirst, radioName) {
+function renderVariantTemplate(
+  variant,
+  isFirst,
+  radioName,
+  classPrefix = "product-card",
+) {
   return `
-    <label class="product-card__variant">
+    <label class="${classPrefix}__variant">
       <input
-        class="product-card__variant-input visually-hidden"
+        class="${classPrefix}__variant-input visually-hidden"
         type="radio"
         name="${radioName}"
         value="${variant.id}"
         data-variant-input
         ${isFirst ? "checked" : ""}
       >
-      <span class="product-card__variant-body">
-        <span class="product-card__variant-weight">${variant.weight}</span>
+      <span class="${classPrefix}__variant-body">
+        <span class="${classPrefix}__variant-weight">${variant.weight}</span>
       </span>
     </label>
   `;
@@ -161,10 +166,11 @@ function updateCartUI(
   cartCountValue,
   increaseBtn,
   qty,
+  addedClass = "product-card__cart-btn--added",
 ) {
   const inCart = qty > 0;
 
-  cartBtn.classList.toggle("product-card__cart-btn--added", inCart);
+  cartBtn.classList.toggle(addedClass, inCart);
   cartBtn.setAttribute("aria-pressed", String(inCart));
   cartLabel.textContent = inCart ? "В корзине" : "В корзину";
 
