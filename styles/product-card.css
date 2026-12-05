@@ -13,28 +13,8 @@
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--spacing-lg) 15px;
-  background-image: url("../assets/tea_background.jpg");
-  background-size: cover;
-  background-position: center;
+  background-color: var(--color-bg);
   box-shadow: var(--shadow-card);
-}
-
-/* Приглушение фонового изображения для лучшей читаемости текста */
-.product-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--overlay-bg);
-  z-index: 1;
-}
-
-/* Контент карточки располагаем поверх затемнения */
-.product-card > * {
-  position: relative;
-  z-index: 2;
 }
 
 .product-card__title {

@@ -26,7 +26,7 @@ function findProduct(id) {
  * Заполняет шапку карточки: заголовок, картинку, категорию.
  */
 function fillProductHeader(product) {
-  document.title = `${product.title} — Teaboom`;
+  document.title = `${product.title} — Каталог чая`;
 
   const titleEl = document.querySelector("[data-product-title]");
   const imageEl = document.querySelector("[data-product-image]");
@@ -35,7 +35,7 @@ function fillProductHeader(product) {
   if (titleEl) titleEl.textContent = product.title;
 
   if (imageEl) {
-    imageEl.src = product.image;
+    imageEl.src = `../${product.image}`;
     imageEl.alt = product.imageAlt;
   }
 

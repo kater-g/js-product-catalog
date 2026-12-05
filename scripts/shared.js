@@ -22,7 +22,7 @@ function formatPrice(value) {
   );
 }
 
-const CART_STORAGE_KEY = "teaboom-cart";
+const CART_STORAGE_KEY = "tea-catalog-cart";
 const MAX_QTY = 99;
 
 /*

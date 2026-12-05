@@ -5,8 +5,8 @@ const products = [
   {
     id: 1,
     title: "Ананасовый улун",
-    image: "assets/tea_preview/pineapple_ulun.jpg",
-    imageAlt: "Ананасовый улун — китайский ароматизированный чай",
+    image: "assets/tea-placeholder.svg",
+    imageAlt: "Изображение чая временно отсутствует",
     category: "Улун",
     description: [
       "Состав: китайский бирюзовый чай, цукаты, натуральные ароматические масла.",
@@ -46,8 +46,8 @@ const products = [
   {
     id: 2,
     title: "Земляничный улун 1 категории",
-    image: "assets/tea_preview/strawberry_ulun.jpg",
-    imageAlt: "Земляничный улун — китайский ароматизированный чай",
+    image: "assets/tea-placeholder.svg",
+    imageAlt: "Изображение чая временно отсутствует",
     category: "Улун",
     description: [
       "Состав: китайский бирюзовый чай и ароматические масла.",
@@ -83,8 +83,8 @@ const products = [
   {
     id: 3,
     title: "Тропический улун",
-    image: "assets/tea_preview/tropical_ulun.jpg",
-    imageAlt: "Тропический улун — китайский ароматизированный чай",
+    image: "assets/tea-placeholder.svg",
+    imageAlt: "Изображение чая временно отсутствует",
     category: "Улун",
     description: [
       "Состав: китайский светлый улун, календула, василек синий, цедра лимона, кусочки яблока, манго и натуральные ароматические масла.",
@@ -120,8 +120,8 @@ const products = [
   {
     id: 4,
     title: "Сливочный улун",
-    image: "assets/tea_preview/cream_ulun.jpg",
-    imageAlt: "Сливочный улун — китайский ароматизированный чай",
+    image: "assets/tea-placeholder.svg",
+    imageAlt: "Изображение чая временно отсутствует",
     category: "Улун",
     description: [
       "Состав: cветлый улун созданный в провинции Фуцзянь, с ароматом  свежих сливок.",
@@ -161,8 +161,8 @@ const products = [
   {
     id: 5,
     title: "Узбекский зеленый чай (Кок Чой)",
-    image: "assets/tea_preview/kokchoi_greentea.jpg",
-    imageAlt: "Узбекский зеленый чай (Кок Чой)",
+    image: "assets/tea-placeholder.svg",
+    imageAlt: "Изображение чая временно отсутствует",
     category: "Зеленый чай",
     description: [
       "Главный напиток Узбекистана - узбекский чай. Именно с него начинается трапеза, он же ее и завершает.",
