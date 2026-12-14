@@ -111,6 +111,7 @@ const catalogProducts = products.filter(
  * Сколько карточек уже показано.
  */
 let displayedCount = 0;
+let filteredProducts = catalogProducts;
 
 /*
  * Рендерит HTML одной компактной карточки товара.
@@ -195,7 +196,7 @@ function renderMoreProducts() {
   const container = document.querySelector("[data-products-container]");
   if (!container) return;
 
-  const nextSlice = catalogProducts.slice(
+  const nextSlice = filteredProducts.slice(
     displayedCount,
     displayedCount + PRODUCTS_PER_PAGE,
   );
@@ -229,7 +230,25 @@ function updateLoadMoreButton() {
   const btn = document.querySelector("[data-load-more-btn]");
   if (!btn) return;
 
-  btn.hidden = displayedCount >= catalogProducts.length;
+  btn.hidden = displayedCount >= filteredProducts.length;
+}
+
+function applyCatalogFilters(filters = {}) {
+  const container = document.querySelector("[data-products-container]");
+  if (!container) return;
+
+  filteredProducts = filterCatalogProducts(catalogProducts, filters);
+  displayedCount = 0;
+  container.replaceChildren();
+  renderMoreProducts();
+  updateLoadMoreButton();
+
+  const resultCount = document.querySelector("[data-results-count]");
+  const emptyState = document.querySelector("[data-catalog-empty]");
+  if (resultCount)
+    resultCount.textContent = `Найдено товаров: ${filteredProducts.length}`;
+  if (emptyState) emptyState.hidden = filteredProducts.length !== 0;
+  container.hidden = filteredProducts.length === 0;
 }
 
 /*
@@ -240,10 +259,7 @@ function initCatalog() {
   const btn = document.querySelector("[data-load-more-btn]");
   if (!container) return;
 
-  displayedCount = 0;
-  container.innerHTML = "";
-
-  renderMoreProducts();
+  applyCatalogFilters();
 
   if (btn) btn.addEventListener("click", renderMoreProducts);
 }

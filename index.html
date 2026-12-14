@@ -37,7 +37,7 @@
               <legend class="catalog-filters__legend">Категория</legend>
               <div class="catalog-filters__options">
                 <label class="catalog-filters__option">
-                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="ulun" checked />
+                  <input class="catalog-filters__checkbox" type="checkbox" name="category" value="ulun" />
                   <span class="catalog-filters__label">Улун</span>
                 </label>
                 <label class="catalog-filters__option">
@@ -56,7 +56,8 @@
             </fieldset>
 
             <fieldset class="catalog-filters__group">
-              <legend class="catalog-filters__legend">Цена, ₽</legend>
+              <legend class="catalog-filters__legend">Цена от, ₽</legend>
+              <p class="catalog-filters__hint">По минимальной цене упаковки</p>
               <div class="catalog-filters__options">
                 <label class="catalog-filters__option">
                   <input class="catalog-filters__checkbox" type="checkbox" name="price" value="0-500" />
@@ -88,7 +89,7 @@
             </fieldset>
 
             <div class="catalog-filters__actions">
-              <button class="catalog-filters__btn catalog-filters__btn--primary" type="button" data-filters-apply>
+              <button class="catalog-filters__btn catalog-filters__btn--primary" type="submit" data-filters-apply>
                 Показать
               </button>
               <button class="catalog-filters__btn catalog-filters__btn--ghost" type="reset" data-filters-reset>
@@ -98,19 +99,27 @@
           </form>
         </div>
       </aside>
-      <ul class="cards-catalog__list" data-products-container></ul>
-      <div class="catalog__load-more">
-        <button class="catalog__load-more-btn" type="button" data-load-more-btn>
-          Показать ещё
-        </button>
+      <div class="cards-catalog__results">
+        <p class="catalog-results__count" data-results-count role="status" aria-live="polite" aria-atomic="true"></p>
+        <ul class="cards-catalog__list" data-products-container></ul>
+        <div class="catalog-empty" data-catalog-empty hidden>
+          <h2 class="catalog-empty__title">Ничего не найдено</h2>
+          <p class="catalog-empty__text">Попробуйте изменить условия или сбросить фильтры.</p>
+          <button class="catalog-empty__reset" type="button" data-catalog-reset>Сбросить фильтры</button>
+        </div>
+        <div class="catalog__load-more">
+          <button class="catalog__load-more-btn" type="button" data-load-more-btn>
+            Показать ещё
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="data/products.js"></script>
   <script src="scripts/shared.js"></script>
-  <script src="scripts/catalog.js"></script>
   <script src="scripts/filters.js"></script>
+  <script src="scripts/catalog.js"></script>
 </body>
 
 </html>
